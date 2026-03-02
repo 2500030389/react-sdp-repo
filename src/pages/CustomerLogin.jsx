@@ -29,13 +29,16 @@ const CustomerLogin = () => {
     if (customer) 
     {
       sessionStorage.setItem('isCustomer', 'true');
+      // keep a copy of the logged‑in customer for later pages
+      sessionStorage.setItem('customerData', JSON.stringify(customer));
       alert(`Login successful! Welcome, ${customer.fullName}!`);
       console.log('Login successful:', customer);
       setFormData({
         username: '',
         password: '',
       });
-      navigate('/');
+      // after a successful login go directly to the customer dashboard
+      navigate('/customer/home');
       window.location.reload();
     } 
     else 
